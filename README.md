@@ -1,5 +1,7 @@
 # Faro SEO for Craft CMS
 
+**More info:** https://facilo.es/proyectos/faro-seo/
+
 ## Get found in search, and keep every old link working
 
 **Faro SEO** gives every page on your Craft site its search title, description, share image, sitemap entry and redirects. Broken links with suggested fixes are Pro; everything else is free. It's for agencies and teams running Craft 5 sites, and for sites still on Ether's SEO plugin that need a maintained path to Craft 6.
@@ -65,4 +67,4 @@ Selling in Spain with Craft Commerce? [Cobro Redsys](https://plugins.craftcms.co
 
 Open an issue on GitHub or email info@facilo.es. We reply by email, in English or Spanish. Security problems: see [SECURITY.md](SECURITY.md).
 
-Made by [Facilo](https://facilo.es/).
+Made by [Facilo](https://facilo.es/proyectos/faro-seo/).
