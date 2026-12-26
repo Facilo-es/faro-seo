@@ -26,8 +26,8 @@ class SeoDataType
         return GqlEntityRegistry::createEntity($name, new ObjectType([
             'name' => $name,
             'fields' => fn() => [
-                'title' => ['type' => Type::string(), 'resolve' => fn(FieldValue $v) => (string)$v->getTitle()],
-                'description' => ['type' => Type::string(), 'resolve' => fn(FieldValue $v) => (string)$v->getDescription()],
+                'title' => ['type' => Type::string(), 'resolve' => fn(FieldValue $v) => $v->getPlainTitle()],
+                'description' => ['type' => Type::string(), 'resolve' => fn(FieldValue $v) => $v->getPlainDescription()],
                 'keywords' => ['type' => Type::listOf(self::keywordType()), 'resolve' => fn(FieldValue $v) => $v->getKeywords()],
                 'social' => ['type' => self::networksType(), 'resolve' => fn(FieldValue $v) => $v->getSocial()],
                 'advanced' => ['type' => self::advancedType(), 'resolve' => fn(FieldValue $v) => [

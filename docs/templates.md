@@ -50,11 +50,13 @@ Faro adds WebSite, Organization and BreadcrumbList JSON-LD by default (Settings 
 
 ## Ether SEO templates
 
-When Ether SEO is uninstalled, Faro answers its calls, so old templates keep working:
+When Ether SEO is uninstalled, Faro answers its calls, with the small [differences](moving-from-ether-seo.md#differences-you-may-see) listed in the move guide:
 
 - `{% hook 'seo' %}` outputs Faro's tags. If the template set a variable `seo`, its values are used.
 - `craft.seo.custom(title, description, image, social)` works with the same arguments.
 - `getSeoField('handle')` returns the Faro field value, with `title`, `description`, `social.twitter`, `social.facebook`, `robots`, `canonical` and `expiry`.
+
+Titles and descriptions read this way come out escaped, so code typed in them shows as text. To join them with other texts, use the plain ones and let Twig escape the result: `{{ entry.seo.plainTitle ~ ' | ' ~ siteName }}`.
 
 ## GraphQL
 

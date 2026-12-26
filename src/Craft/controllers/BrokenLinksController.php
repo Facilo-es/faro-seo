@@ -52,9 +52,11 @@ class BrokenLinksController extends BaseCpController
         return array_key_first($hosts);
     }
 
+    /** Accepting a fix adds a redirect, so it needs that permission too. */
     public function actionAccept(): Response
     {
         $this->requirePostRequest();
+        $this->requirePermission('faro-seo:redirects');
         $this->requireProActive();
         $req = Craft::$app->getRequest();
         $dest = $req->getBodyParam('destination');

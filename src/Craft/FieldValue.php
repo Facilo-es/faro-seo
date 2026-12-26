@@ -41,14 +41,26 @@ class FieldValue extends \yii\base\BaseObject
         return $this->meta ??= Plugin::getInstance()->meta->forElement($this->element, $this->field);
     }
 
+    /** Escaped here, because templates kept from Ether print it as it is or with |raw. */
     public function getTitle(): Markup
     {
-        return new Markup($this->element ? $this->getMeta()->title : $this->value->title, 'UTF-8');
+        return self::escaped($this->getPlainTitle());
     }
 
     public function getDescription(): Markup
     {
-        return new Markup($this->element ? $this->getMeta()->description : $this->value->description, 'UTF-8');
+        return self::escaped($this->getPlainDescription());
+    }
+
+    /** The title as plain text, for anything that isn't HTML. */
+    public function getPlainTitle(): string
+    {
+        return $this->element ? $this->getMeta()->title : $this->value->title;
+    }
+
+    public function getPlainDescription(): string
+    {
+        return $this->element ? $this->getMeta()->description : $this->value->description;
     }
 
     /** @return list<array{keyword: string, rating: string}> Ether's shape */
@@ -100,7 +112,12 @@ class FieldValue extends \yii\base\BaseObject
 
     public function __toString(): string
     {
-        return (string)$this->getTitle();
+        return $this->getPlainTitle();
+    }
+
+    private static function escaped(string $text): Markup
+    {
+        return new Markup(htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'), 'UTF-8');
     }
 
     /** @return array<string, mixed> */

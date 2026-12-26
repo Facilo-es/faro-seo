@@ -2,6 +2,7 @@
 {% set selectedSubnavItem = 'broken-links' %}
 
 {% block content %}
+    {% set canFix = currentUser.can('faro-seo:redirects') %}
     <div class="faro-cards">
         <div class="faro-card"><small>{{ 'Broken links this week'|t('faro-seo') }}</small><b>{{ thisWeek|number }}</b></div>
         <div class="faro-card"><small>{{ 'Visits caught by fixes made here'|t('faro-seo') }}</small><b>{{ sentRight|number }}</b></div>
@@ -34,6 +35,16 @@
                     <div class="faro-fix done">
                         <span class="head"><span class="faro-badge">{{ 'Redirect added'|t('faro-seo') }}</span></span>
                         <span class="to faro-mono">/{{ row.suggestion|trim('/', 'left') }}</span>
+                    </div>
+                {% elseif not canFix %}
+                    <div class="faro-fix">
+                        {% if row.suggestion %}
+                            <span class="head"><span class="why">{{ 'Suggested fix'|t('faro-seo') }}</span></span>
+                            <span class="to faro-mono">/{{ row.suggestion|trim('/', 'left') }}</span>
+                        {% endif %}
+                        <span class="acts">
+                            <button type="button" class="btn small" data-faro-ignore="{{ row.id }}">{{ 'Ignore'|t('faro-seo') }}</button>
+                        </span>
                     </div>
                 {% elseif row.suggestion %}
                     <form class="faro-fix" method="post" data-faro-fix>

@@ -1,12 +1,12 @@
 # Moving from Ether SEO
 
-Faro SEO moves everything Ether's "SEO for Craft" plugin stored, and answers Ether's template calls once Ether is gone. Tested with Ether SEO 5.0.0 on Craft 5.
+Faro SEO moves everything Ether's "SEO for Craft" plugin stored, and answers Ether's template calls once Ether is gone. Tested with Ether SEO 5.0.1 on Craft 5.
 
 ## The three steps
 
 1. **Back up your database.** The backup is the undo: the move changes your SEO fields and adds Faro's tables, and there is no button to reverse it. Then install Faro SEO next to Ether SEO. Leave Ether installed.
 2. Open **Utilities → Move from Ether SEO**. The report lists what will move, what to check and anything that won't move. Reading it writes nothing. Click **Move**. A progress bar follows the queue job.
-3. When the finished screen shows the counts, uninstall Ether SEO in **Settings → Plugins**. Your templates keep working.
+3. When the finished screen shows the counts, uninstall Ether SEO in **Settings → Plugins**. Faro then answers the template calls Ether used, with the small [differences](#differences-you-may-see) below.
 
 ## What moves
 
@@ -20,7 +20,7 @@ Faro SEO moves everything Ether's "SEO for Craft" plugin stored, and answers Eth
 
 - **Twig in your content.** Ether accepted Twig such as `{{ object.title }}` in titles. Faro turns the known tokens into its own and keeps anything else as plain text, listed in the report.
 - **A custom meta template.** If Ether used your own meta template, Faro keeps using it and flags it, because it may read properties only Ether had.
-- **Template calls.** The report lists every template line that calls Ether (`{% hook 'seo' %}`, `craft.seo.custom()`, `getSeoField()`). They keep working; the list is there so you know where they are.
+- **Template calls.** The report lists every template line that calls Ether (`{% hook 'seo' %}`, `craft.seo.custom()`, `getSeoField()`). Faro answers them, so you don't have to edit them; the list is there so you know where they are.
 
 ## Differences you may see
 

@@ -101,4 +101,21 @@ final class MetaTest extends TestCase
         self::assertSame('//cdn.es/x', $this->resolve([new MetaInput(canonical: '//cdn.es/x')])->canonical);
         self::assertSame('https://y.es/x', $this->resolve([new MetaInput(canonical: 'https://y.es/x')])->canonical);
     }
+
+    // Twig typed in a title or description stays text, and HTML is escaped.
+    public function testCodeStaysText(): void
+    {
+        $twig = '{{ 7*7 }}{% set a = 1 %}';
+        $html = '"><script>x()</script>';
+        $m = MetaResolver::resolve([new MetaInput(title: $twig . $html, description: $twig . $html)], $html, 'Tienda', 'https://x.es/', null, new TitleFormat('|'));
+        self::assertStringContainsString($twig, $m->title);
+        self::assertStringContainsString($twig, $m->description);
+        $out = MetaRenderer::html(MetaRenderer::tags($m, 'Tienda', 'es-ES'));
+        self::assertStringContainsString('{{ 7*7 }}', $out);
+        self::assertStringNotContainsString('<script>x()', $out);
+        self::assertStringNotContainsString('"><script', $out);
+
+        $own = MetaResolver::resolve([new MetaInput()], $html, 'Tienda', 'https://x.es/', null, new TitleFormat('|'));
+        self::assertStringNotContainsString('<script>x()', MetaRenderer::html(MetaRenderer::tags($own, 'Tienda', 'es-ES')));
+    }
 }

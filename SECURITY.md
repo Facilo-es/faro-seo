@@ -26,7 +26,7 @@ Version 1.x (for Craft 5) gets security fixes for 5 years from the release of 1.
 
 When that period ends, we will say so in the changelog. Only the latest 1.x release is supported.
 
-A Craft 6 version (2.x) is planned, and the stable one follows Craft 6.0. Its betas will get fixes in the next beta, not patch releases.
+A Craft 6 version (2.x) is in beta, and the stable one follows Craft 6.0. Its betas will get fixes in the next beta, not patch releases.
 
 ## How Faro protects your site
 
@@ -34,7 +34,7 @@ A Craft 6 version (2.x) is planned, and the stable one follows Craft 6.0. Its be
 - The 404 log keeps the address, the referrer without its query string, a hit count and dates. It never stores IP addresses or user agents, keeps at most 10,000 rows and deletes rows older than 13 months.
 - Pattern (regex) redirects run with a backtracking limit, so a slow pattern can't hang a request. A pattern that hits the limit counts as no match.
 - Redirects are checked only when Craft would show a 404, so they never change a page that exists.
-- Every control panel screen needs its own permission (redirects, broken links, sitemap). Settings need an admin. The move from Ether SEO needs access to its utility.
+- Every control panel screen and action checks its own permission (redirects, broken links, sitemap). Accepting a suggested fix adds a redirect, so it needs the redirects permission too. Settings, imports and the move from Ether SEO need an admin.
 - CSV import is limited to 10 MB.
 - The only public addresses Faro adds are the sitemaps, robots.txt and the IndexNow key file. IndexNow is off until you turn it on, and it only sends your changed page addresses to the shared IndexNow service (api.indexnow.org), which passes them to Bing and other search engines that take part.
 - Faro loads no third-party script and sets no cookies on your site.

@@ -1,5 +1,18 @@
 # Release Notes for Faro SEO
 
+## 1.0.2 - 2026-12-26 [CRITICAL]
+
+### Security
+- A title or description printed in a template with `{{ entry.seo.title }}` or `{{ entry.seo.description }}` is now escaped. Before, HTML or a script typed in an SEO text or an entry title could reach the page as live code. The tags Faro writes in the page's `<head>` were always escaped.
+- Accepting a suggested fix for a broken link now also needs the "Manage redirects" permission, because it adds a redirect. Without it, the page shows the suggestion only.
+- The "Broken links this week" widget checks its permission each time it's shown.
+
+### Added
+- `entry.seo.plainTitle` and `entry.seo.plainDescription`, the unescaped texts, for joining with other texts in a template.
+
+### Changed
+- The move from Ether SEO is tested with its version 5.0.1.
+
 ## 1.0.1 - 2026-11-23
 
 ### Changed

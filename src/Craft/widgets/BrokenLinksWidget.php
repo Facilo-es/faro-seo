@@ -26,6 +26,9 @@ class BrokenLinksWidget extends Widget
 
     public function getBodyHtml(): ?string
     {
+        if (!self::isSelectable()) {
+            return null;
+        }
         $plugin = Plugin::getInstance();
         $pro = $plugin->proActive();
         return Craft::$app->getView()->renderTemplate('faro-seo/_widget/broken-links', [

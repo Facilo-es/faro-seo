@@ -4,13 +4,15 @@
 
 ## Get found in search, and keep every old link working
 
-**Faro SEO** gives every page on your Craft site its search title, description, share image, sitemap entry and redirects. Broken links with suggested fixes are Pro; everything else is free. It's for agencies and teams running Craft 5 sites, and for sites still on Ether's SEO plugin that need a maintained path to Craft 6.
+**Faro SEO** gives every page on your Craft site its search title, description, share image, sitemap entry and redirects. Broken links with suggested fixes, redirect checks, redirect imports and automatic redirects are Pro; everything else is free. It's for agencies and teams running Craft 5 sites.
+
+Using Ether's SEO plugin? Move in one click, free, with a report first. With Faro you can also see which broken links your visitors hit and accept a suggested fix for each (Pro), bring in redirects from Retour, Sprout Redirects or Redirect Manager (Pro), and try the beta for Craft 6 today.
 
 ### Move from Ether SEO in 3 steps
 
 1. **Back up your database.** The backup is how you undo the move. Then install Faro SEO next to Ether SEO.
-2. Open **Utilities → Move from Ether SEO**, read the report and click **Move**. Titles, descriptions, share images, field settings, sitemap, custom URLs and redirects all come across. Tested with Ether SEO 5.0.0.
-3. Uninstall Ether SEO. Your templates keep working as they are.
+2. Open **Utilities → Move from Ether SEO**, read the report and click **Move**. Titles, descriptions, share images, field settings, sitemap, custom URLs and redirects all come across. Tested with Ether SEO 5.0.1.
+3. Uninstall Ether SEO. Faro answers the template calls Ether used (`{% hook 'seo' %}`, `craft.seo.custom()` and `getSeoField()`), with a few [small differences](docs/moving-from-ether-seo.md#differences-you-may-see).
 
 ### What it doesn't do
 
@@ -59,7 +61,7 @@ Faro SEO 1.x runs on Craft 5. A Craft 6 version is in beta, and the stable one f
 
 ## Also from Facilo
 
-Moving from Ether's Maps plugin too? [Rumbo Maps](https://plugins.craftcms.com/rumbo-maps) moves your locations and keeps your map templates working.
+Moving from Ether's Maps plugin too? [Rumbo Maps](https://plugins.craftcms.com/rumbo-maps) moves your locations in one click.
 
 Selling in Spain with Craft Commerce? [Cobro Redsys](https://plugins.craftcms.com/cobro-redsys) takes card and Bizum payments through your bank's Redsys terminal.
 
