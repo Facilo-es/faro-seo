@@ -12,6 +12,15 @@ use facilo\faro\Plugin;
  */
 class m261227_000000_counting_since extends Migration
 {
+    /**
+     * Without Craft 6's transaction: MySQL ends it when a table is created, and committing it afterwards fails.
+     * Every step can run again, so a cut-off update just repeats them.
+     */
+    public function up(bool $throwExceptions = false): bool
+    {
+        return $this->safeUp();
+    }
+
     public function safeUp(): bool
     {
         if (!$this->db->tableExists(Install::STATE)) {

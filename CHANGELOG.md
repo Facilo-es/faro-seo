@@ -1,6 +1,6 @@
 # Release Notes for Faro SEO
 
-## 1.1.0 - 2026-12-27
+## 2.0.0-beta.3 - 2026-12-27
 
 > [!IMPORTANT]
 > Updating turns on the counting of broken links in the free Lite edition too. To switch it off, go to Faro SEO → Settings → Indexing and turn off "Record broken links", or set `'log404s' => false` in `config/faro-seo.php` before you update. If you had already switched it off, it stays off.
@@ -22,7 +22,7 @@
 - On a phone, the text about moving from Ether SEO no longer squeezes into a narrow column.
 - The dashboard widget now has Faro's own style.
 
-## 1.0.2 - 2026-12-26 [CRITICAL]
+## 2.0.0-beta.2 - 2026-12-26 [CRITICAL]
 
 ### Security
 - A title or description printed in a template with `{{ entry.seo.title }}` or `{{ entry.seo.description }}` is now escaped. Before, HTML or a script typed in an SEO text or an entry title could reach the page as live code. The tags Faro writes in the page's `<head>` were always escaped.
@@ -34,6 +34,12 @@
 
 ### Changed
 - The move from Ether SEO is tested with its version 5.0.1.
+
+## 2.0.0-beta.1 - 2026-11-24
+
+### Changed
+- Runs on Craft CMS 6 beta (PHP 8.5). Everything in 1.x works the same, including the move from Ether SEO.
+- Includes every fix in 1.0.1.
 
 ## 1.0.1 - 2026-11-23
 
