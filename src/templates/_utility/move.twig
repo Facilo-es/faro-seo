@@ -6,8 +6,8 @@
         <img src="{{ view.getAssetManager().getPublishedUrl('@faro/icon.svg', true) }}" alt="" width="44" height="44">
         <div>
             <h2>{{ 'Move everything from Ether SEO to Faro SEO'|t('faro-seo') }}</h2>
-            <p>{{ 'Move everything from Ether SEO to Faro SEO: fields, every page’s titles and share images, field settings, sitemap, custom URLs and redirects. Your templates keep working.'|t('faro-seo') }}</p>
-            <p class="faro-muted">{{ 'Tested with Ether SEO 5.0. The database backup made before the move is your undo.'|t('faro-seo') }}</p>
+            <p>{{ 'Move everything from Ether SEO to Faro SEO: fields, every page’s titles and share images, field settings, sitemap, custom URLs and redirects. Your templates keep working, with small differences.'|t('faro-seo') }}</p>
+            <p class="faro-muted">{{ 'Tested with Ether SEO 5.0.1. The database backup made before the move is your undo.'|t('faro-seo') }}</p>
         </div>
     </div>
     <ol class="faro-rail">
@@ -22,7 +22,7 @@
             <span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
             <div>
                 <h2>{{ 'Your SEO is in Faro now'|t('faro-seo') }}</h2>
-                <p>{{ 'Moved {fields} fields, {values} page values on {sites} sites, {redirects} redirects and {urls} sitemap URLs. Next: uninstall Ether SEO in Settings → Plugins. Your templates will keep working.'|t('faro-seo', {
+                <p>{{ 'Moved {fields} fields, {values} page values on {sites} sites, {redirects} redirects and {urls} sitemap URLs. Next: uninstall Ether SEO in Settings → Plugins. Your templates will keep working, with small differences.'|t('faro-seo', {
                     fields: (c.fields ?? 0)|number, values: (c.values ?? 0)|number, sites: (c.sites ?? 0)|number, redirects: (c.redirects ?? 0)|number, urls: (c.urls ?? 0)|number}) }}</p>
                 {% if done.movedOn ?? false %}
                     <p class="faro-muted">{{ 'Moved on {date}.'|t('faro-seo', {date: done.movedOn|datetime('short')}) }}{% if done.againOn %} {{ 'Run again on {date}: nothing new to move.'|t('faro-seo', {date: done.againOn|datetime('short')}) }}{% endif %}</p>

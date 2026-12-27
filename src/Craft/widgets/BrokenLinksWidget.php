@@ -6,12 +6,12 @@ use Craft;
 use craft\base\Widget;
 use facilo\faro\Plugin;
 
-/** Dashboard: "Broken links this week" (F11, Pro). */
+/** Dashboard: the broken-links number, and in Pro the addresses with most hits (F11). */
 class BrokenLinksWidget extends Widget
 {
     public static function displayName(): string
     {
-        return Craft::t('faro-seo', 'Broken links this week');
+        return Craft::t('faro-seo', 'Broken links');
     }
 
     public static function icon(): ?string
@@ -33,8 +33,8 @@ class BrokenLinksWidget extends Widget
         $pro = $plugin->proActive();
         return Craft::$app->getView()->renderTemplate('faro-seo/_widget/broken-links', [
             'pro' => $pro,
-            'rows' => $pro ? $plugin->notFound->topThisWeek() : [],
-            'count' => $pro ? $plugin->notFound->countThisWeek() : 0,
+            'rows' => $pro ? $plugin->notFound->counted(5) : [],
+            'broken' => $plugin->notFound->summary(),
         ]);
     }
 }

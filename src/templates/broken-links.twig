@@ -2,9 +2,10 @@
 {% set selectedSubnavItem = 'broken-links' %}
 
 {% block content %}
+    {% set all = counted|merge(rows) %}
     {% set canFix = currentUser.can('faro-seo:redirects') %}
     <div class="faro-cards">
-        <div class="faro-card"><small>{{ 'Broken links this week'|t('faro-seo') }}</small><b>{{ thisWeek|number }}</b></div>
+        <div class="faro-card"><small>{% include 'faro-seo/_broken-label' %}</small>{% if broken.on %}<b>{{ broken.count|number }}</b>{% else %}<p class="faro-muted">{% include 'faro-seo/_broken-none' %}</p>{% endif %}</div>
         <div class="faro-card"><small>{{ 'Visits caught by fixes made here'|t('faro-seo') }}</small><b>{{ sentRight|number }}</b></div>
         <div class="faro-card"><small>{{ 'Most came from'|t('faro-seo') }}</small><b class="faro-mono">{{ topSource ?: '—' }}</b></div>
     </div>
@@ -13,19 +14,27 @@
         <a href="{{ cpUrl('faro-seo/broken-links', {tab: 'visitors'}) }}" class="{{ tab == 'visitors' ? 'sel' }}">{{ 'Visitors'|t('faro-seo') }} <span class="n">{{ counts.visitors|number }}</span></a>
         <a href="{{ cpUrl('faro-seo/broken-links', {tab: 'bots'}) }}" class="{{ tab == 'bots' ? 'sel' }}">{{ 'Bots'|t('faro-seo') }} <span class="n">{{ counts.bots|number }}</span></a>
         <a href="{{ cpUrl('faro-seo/broken-links', {tab: 'fixed'}) }}" class="{{ tab == 'fixed' ? 'sel' }}">{{ 'Fixed'|t('faro-seo') }} <span class="n">{{ counts.fixed|number }}</span></a>
-        {% if rows|length and tab != 'fixed' %}
-            <button type="button" class="btn small" data-faro-ignore-all="{{ rows|column('id')|json_encode }}">{{ 'Ignore all'|t('faro-seo') }}</button>
+        {% if all|length and tab != 'fixed' %}
+            <button type="button" class="btn small" data-faro-ignore-all="{{ all|column('id')|json_encode }}">{{ 'Ignore all'|t('faro-seo') }}</button>
         {% endif %}
     </nav>
 
-    {% if rows|length %}
+    {% if all|length %}
         <div class="faro-head">
             <span class="addr">{{ 'Address'|t('faro-seo') }}</span>
             <span class="hits">{{ 'Hits'|t('faro-seo') }}</span>
             <span class="when">{{ 'Last seen'|t('faro-seo') }}</span>
             <span class="from">{{ 'Came from'|t('faro-seo') }}</span>
         </div>
-        {% for row in rows %}
+        {% for row in all %}
+            {% if tab == 'visitors' and broken.on %}
+                {% if loop.first and counted|length %}
+                    <h3 class="faro-group">{% include 'faro-seo/_broken-label' %}: {{ broken.count|number }}
+                        {% if broken.count > counted|length %}<span class="faro-muted">{{ 'The {n} with most hits are listed.'|t('faro-seo', {n: counted|length|number}) }}</span>{% endif %}</h3>
+                {% elseif loop.index0 == counted|length %}
+                    <h3 class="faro-group">{{ 'Earlier'|t('faro-seo') }}</h3>
+                {% endif %}
+            {% endif %}
             <div class="faro-row{{ row.isBot ? ' bot' }}{{ tab == 'fixed' ? ' fixed' }}" data-id="{{ row.id }}">
                 <span class="addr faro-mono">/{{ row.uri }}</span>
                 <span class="hits">{{ row.hits|number }}</span>
@@ -71,7 +80,7 @@
                         {{ csrfInput() }}
                         {{ actionInput('faro-seo/broken-links/accept') }}
                         {{ hiddenInput('id', row.id) }}
-                        <span class="why">{{ 'No close match. Where should visitors go?'|t('faro-seo') }}</span>
+                        <span class="why">{{ row.suggestionScore ? 'No close match. Where should visitors go?'|t('faro-seo') : 'Looking for a close match. You can also type the address yourself.'|t('faro-seo') }}</span>
                         <input class="text to faro-mono" type="text" name="destination" placeholder="/" aria-label="{{ 'Send visitors to'|t('faro-seo') }}">
                         <span class="acts">
                             <button type="submit" class="btn submit small">{{ 'Accept'|t('faro-seo') }}</button>
@@ -83,8 +92,12 @@
         {% endfor %}
     {% else %}
         <div class="faro-empty">
-            <span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
-            <p>{{ 'No broken links this week. Visitors are finding their pages.'|t('faro-seo') }}</p>
+            {% if tab != 'visitors' %}
+                <p>{{ 'Nothing here yet.'|t('faro-seo') }}</p>
+            {% else %}
+                {% if broken.on and broken.fullWeek %}<span class="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>{% endif %}
+                <p>{% include 'faro-seo/_broken-none' %}</p>
+            {% endif %}
         </div>
     {% endif %}
 

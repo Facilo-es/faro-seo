@@ -11,6 +11,8 @@ use yii\web\Response;
 /** Faro SEO → Overview: "Your site in search". */
 class OverviewController extends BaseCpController
 {
+    public const PAGES_CACHE_KEY = 'faro-overview-pages';
+
     public function actionIndex(): Response
     {
         $p = $this->plugin();
@@ -21,7 +23,7 @@ class OverviewController extends BaseCpController
             'pages' => $pages,
             'redirects' => $p->redirects->count(),
             'sentRight' => $p->redirects->totalHits(),
-            'broken' => $p->proActive() ? $p->notFound->countThisWeek() : null,
+            'broken' => $p->notFound->summary(),
             'sitemapUrls' => $p->sitemap->urlCount(),
             'etherFound' => $p->mover->etherFound() && $p->mover->lastReport(false) === null,
         ]);
@@ -36,7 +38,7 @@ class OverviewController extends BaseCpController
     private function pageCounts(): array
     {
         $cache = Craft::$app->getCache();
-        $cached = $cache->get('faro-overview-pages');
+        $cached = $cache->get(self::PAGES_CACHE_KEY);
         if (is_array($cached)) {
             return $cached;
         }
@@ -71,7 +73,7 @@ class OverviewController extends BaseCpController
                 }
             }
         }
-        $cache->set('faro-overview-pages', [$with, $pages], 3600);
+        $cache->set(self::PAGES_CACHE_KEY, [$with, $pages], 3600);
         return [$with, $pages];
     }
 }

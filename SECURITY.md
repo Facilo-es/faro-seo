@@ -31,7 +31,7 @@ A Craft 6 version (2.x) is in beta, and the stable one follows Craft 6.0. Its be
 ## How Faro protects your site
 
 - Every title, description and share value is escaped before it goes into your pages. Structured data is written so a value can't end its script tag.
-- The 404 log keeps the address, the referrer without its query string, a hit count and dates. It never stores IP addresses or user agents, keeps at most 10,000 rows and deletes rows older than 13 months.
+- The 404 log, in both editions, keeps the address, the referrer without its query string, a hit count and dates. It never stores IP addresses or user agents, keeps at most 10,000 rows and deletes rows older than 13 months. Lite shows only the number of addresses. **Record broken links** in Settings → Indexing switches it off.
 - Pattern (regex) redirects run with a backtracking limit, so a slow pattern can't hang a request. A pattern that hits the limit counts as no match.
 - Redirects are checked only when Craft would show a 404, so they never change a page that exists.
 - Every control panel screen and action checks its own permission (redirects, broken links, sitemap). Accepting a suggested fix adds a redirect, so it needs the redirects permission too. Settings, imports and the move from Ether SEO need an admin.

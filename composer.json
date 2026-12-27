@@ -1,8 +1,8 @@
 {
   "name": "facilo/faro-seo",
-  "description": "Get found in search: titles, share images, sitemap and redirects for Craft, with a one-click move from Ether SEO. Pro finds broken links and suggests the fix.",
+  "description": "Get found in search: titles, share images, sitemap and redirects for Craft, with a one-click move from Ether SEO. See how many broken links your visitors hit; Pro lists them and suggests the fix.",
   "type": "craft-plugin",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "license": "proprietary",
   "homepage": "https://facilo.es/proyectos/faro-seo/",
   "keywords": [

@@ -4,9 +4,9 @@
 
 ## Get found in search, and keep every old link working
 
-**Faro SEO** gives every page on your Craft site its search title, description, share image, sitemap entry and redirects. Broken links with suggested fixes, redirect checks, redirect imports and automatic redirects are Pro; everything else is free. It's for agencies and teams running Craft 5 sites.
+**Faro SEO** gives every page on your Craft site its search title, description, share image, sitemap entry and redirects. The list of broken links with suggested fixes, redirect checks, redirect imports and automatic redirects are Pro; everything else is free, including how many broken addresses your visitors hit each week. It's for agencies and teams running Craft 5 sites.
 
-Using Ether's SEO plugin? Move in one click, free, with a report first. With Faro you can also see which broken links your visitors hit and accept a suggested fix for each (Pro), bring in redirects from Retour, Sprout Redirects or Redirect Manager (Pro), and try the beta for Craft 6 today.
+Using Ether's SEO plugin? Move in one click, free, with a report first. With Faro you can also see how many broken links your visitors hit (free), get the list and accept a suggested fix for each (Pro), bring in redirects from Retour, Sprout Redirects or Redirect Manager (Pro), and try the beta for Craft 6 today.
 
 ### Move from Ether SEO in 3 steps
 
@@ -37,11 +37,12 @@ Requires Craft 5.5 or later and PHP 8.2 or later.
 - XML sitemaps, robots.txt, canonical URLs, robots settings per page, and language alternates
 - Structured data for your site, organisation and breadcrumbs
 - Redirects with patterns, per site
+- The number of broken addresses your visitors hit this week, on the Overview, the Broken links page and a dashboard widget
 - Nothing indexed by accident: staging sites tell search engines to stay away, and the control panel tells you
 
 ## Pro: USD 49 per site, then USD 19 a year for updates
 
-- **Broken links, with fixes.** See the addresses that real visitors hit and get a 404 on, where they came from, and a suggested page for each. Accept it in one click. It knows where visitors came from by the referrer their browser sends: no tracking script, no IP address stored.
+- **The broken links list, with fixes.** Free gives you the number; Pro shows the addresses that real visitors hit and get a 404 on, where they came from, and a suggested page for each. Accept it in one click. It knows where visitors came from by the referrer their browser sends: no tracking script, no IP address stored.
 - **Bots kept apart.** Probes for WordPress logins and config files go to their own tab, so the list shows what matters.
 - **Healthy redirects.** Chains fixed in one click, loops stopped, redirects to missing pages and unused ones listed.
 - **Bring your redirects.** Import from CSV, Retour, Sprout Redirects or Redirect Manager in one click, and get a redirect automatically when a page's address changes.

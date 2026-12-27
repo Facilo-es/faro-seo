@@ -1,0 +1,5 @@
+{# What to say when the number is zero, or when nothing is being counted. #}
+{%- if not broken.on %}{{ 'Counting is off. Turn on “Record broken links” under Settings → Indexing to start.'|t('faro-seo') }}
+{%- elseif broken.fullWeek %}{{ 'No broken links this week. Visitors are finding their pages.'|t('faro-seo') }}
+{%- else %}{{ 'Faro started counting on {date}. Broken links will show here.'|t('faro-seo', {date: broken.since|date('medium')}) }}
+{%- endif -%}

@@ -7,7 +7,7 @@ use craft\db\Query;
 use facilo\faro\migrations\Install;
 use yii\web\Response;
 
-/** Faro SEO → Broken links (F11, Pro). */
+/** Faro SEO → Broken links (F11): the number, and in Pro the list with its fixes. */
 class BrokenLinksController extends BaseCpController
 {
     public function beforeAction($action): bool
@@ -20,29 +20,35 @@ class BrokenLinksController extends BaseCpController
     {
         $tab = Craft::$app->getRequest()->getQueryParam('tab');
         $tab = in_array($tab, ['bots', 'fixed'], true) ? $tab : 'visitors';
-        return $this->proOrNotice('broken-links', Craft::t('faro-seo', 'Broken links'), function() use ($tab) {
-            $nf = $this->plugin()->notFound;
-            $counts = [];
-            foreach (['visitors' => false, 'bots' => true] as $k => $bot) {
-                $counts[$k] = (int)(new Query())->from(Install::NOT_FOUND)->where(['isBot' => $bot, 'status' => 'new'])->count();
-            }
-            $counts['fixed'] = (int)(new Query())->from(Install::NOT_FOUND)->where(['status' => 'handled'])->count();
-            return [
-                'tab' => $tab,
-                'rows' => $nf->rows($tab),
-                'counts' => $counts,
-                'thisWeek' => $nf->countThisWeek(),
-                'sentRight' => (int)(new Query())->from(Install::REDIRECTS)->where(['origin' => '404'])->sum('[[hits]]'),
-                'topSource' => $this->topSource(),
-            ];
-        });
+        $nf = $this->plugin()->notFound;
+        $title = Craft::t('faro-seo', 'Broken links');
+        if (!$this->plugin()->proActive()) {
+            return $this->page('broken-links-count', ['title' => $title, 'broken' => $nf->summary()]);
+        }
+        $nf->queueMissingSuggestions();
+        $counts = [];
+        foreach (['visitors' => false, 'bots' => true] as $k => $bot) {
+            $counts[$k] = (int)(new Query())->from(Install::NOT_FOUND)->where(['isBot' => $bot, 'status' => 'new'])->count();
+        }
+        $counts['fixed'] = (int)(new Query())->from(Install::NOT_FOUND)->where(['status' => 'handled'])->count();
+        return $this->page('broken-links', [
+            'title' => $title,
+            'tab' => $tab,
+            // Visitors' addresses in the number come first, so the list and the number can be compared.
+            'counted' => $tab === 'visitors' ? $nf->counted() : [],
+            'rows' => $tab === 'visitors' ? $nf->earlier() : $nf->rows($tab),
+            'counts' => $counts,
+            'broken' => $nf->summary(),
+            'sentRight' => (int)(new Query())->from(Install::REDIRECTS)->where(['origin' => '404'])->sum('[[hits]]'),
+            'topSource' => $this->topSource(),
+        ]);
     }
 
-    /** The site most missed visits came from this week, from the referrer browsers send. */
+    /** The site most missed visits came from in the counted days, from the referrer browsers send. */
     private function topSource(): ?string
     {
         $hosts = [];
-        foreach ($this->plugin()->notFound->topThisWeek(100) as $row) {
+        foreach ($this->plugin()->notFound->counted(100) as $row) {
             $host = $row['referrer'] ? parse_url((string)$row['referrer'], PHP_URL_HOST) : null;
             if ($host) {
                 $hosts[$host] = ($hosts[$host] ?? 0) + (int)$row['hits'];

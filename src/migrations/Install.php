@@ -3,8 +3,9 @@
 namespace facilo\faro\migrations;
 
 use craft\db\Migration;
+use craft\helpers\Db;
 
-/** Faro's five tables (spec section 6). Ether's own tables are never touched. */
+/** Faro's six tables (spec section 6). Ether's own tables are never touched. */
 class Install extends Migration
 {
     public const REDIRECTS = '{{%faro_redirects}}';
@@ -12,6 +13,7 @@ class Install extends Migration
     public const SITEMAP_URLS = '{{%faro_sitemap_urls}}';
     public const NOT_FOUND = '{{%faro_404s}}';
     public const MOVES = '{{%faro_moves}}';
+    public const STATE = '{{%faro_state}}';
 
     public function safeUp(): bool
     {
@@ -93,12 +95,30 @@ class Install extends Migration
             'dateUpdated' => $this->dateTime()->notNull(),
             'uid' => $this->uid(),
         ]);
+
+        self::createStateTable($this);
+        // Broken links are counted from the first day.
+        $this->insert(self::STATE, ['name' => 'countingSince', 'value' => Db::prepareDateForDb(new \DateTime())]);
         return true;
+    }
+
+    /** Small facts about Faro itself, by name. Shared with the 1.1.0 update. */
+    public static function createStateTable(Migration $migration): void
+    {
+        $migration->createTable(self::STATE, [
+            'id' => $migration->primaryKey(),
+            'name' => $migration->string(50)->notNull(),
+            'value' => $migration->string(255)->null(),
+            'dateCreated' => $migration->dateTime()->notNull(),
+            'dateUpdated' => $migration->dateTime()->notNull(),
+            'uid' => $migration->uid(),
+        ]);
+        $migration->createIndex(null, self::STATE, ['name'], true);
     }
 
     public function safeDown(): bool
     {
-        foreach ([self::MOVES, self::NOT_FOUND, self::SITEMAP_URLS, self::SITEMAP_SOURCES, self::REDIRECTS] as $t) {
+        foreach ([self::STATE, self::MOVES, self::NOT_FOUND, self::SITEMAP_URLS, self::SITEMAP_SOURCES, self::REDIRECTS] as $t) {
             $this->dropTableIfExists($t);
         }
         return true;

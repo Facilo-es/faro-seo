@@ -8,7 +8,7 @@
             <img src="{{ view.getAssetManager().getPublishedUrl('@faro/icon.svg', true) }}" alt="" width="44" height="44">
             <div>
                 <h2>{{ 'Moving from Ether SEO?'|t('faro-seo') }}</h2>
-                <p>{{ 'Move titles, share images, sitemap and redirects in one click. Your templates keep working.'|t('faro-seo') }}</p>
+                <p>{{ 'Move titles, share images, sitemap and redirects in one click. Your templates keep working, with small differences.'|t('faro-seo') }}</p>
             </div>
             <a class="btn submit" href="{{ cpUrl('utilities/faro-move-from-ether') }}">{{ 'Start the move'|t('faro-seo') }}</a>
         </div>
@@ -26,16 +26,17 @@
             {% if sentRight %}<span class="faro-muted">{{ 'Visits redirected so far: {n}'|t('faro-seo', {n: sentRight|number}) }}</span>{% endif %}
             <span class="go">{{ 'Manage redirects'|t('faro-seo') }} →</span>
         </a>
-        {% if broken is not null %}
+        {% if isPro %}
             <a class="faro-card accent" href="{{ cpUrl('faro-seo/broken-links') }}">
-                <small>{{ 'Broken links this week'|t('faro-seo') }}</small>
-                <b>{{ broken|number }}</b>
+                <small>{% include 'faro-seo/_broken-label' %}</small>
+                {% if broken.on %}<b>{{ broken.count|number }}</b>{% else %}<span class="faro-muted">{% include 'faro-seo/_broken-none' %}</span>{% endif %}
                 <span class="go">{{ 'Fix broken links'|t('faro-seo') }} →</span>
             </a>
         {% else %}
-            <div class="faro-card faro-pro">
-                <small>{{ 'Broken links'|t('faro-seo') }}</small>
-                <p>{{ 'See broken links that visitors hit, with a suggested fix for each.'|t('faro-seo') }} <span class="faro-badge warn">Pro</span></p>
+            <div class="faro-card">
+                <small>{% include 'faro-seo/_broken-label' %}</small>
+                {% if broken.on %}<b>{{ broken.count|number }}</b>{% else %}<p class="faro-muted">{% include 'faro-seo/_broken-none' %}</p>{% endif %}
+                <p>{{ 'Pro shows the addresses, with a suggested fix for each.'|t('faro-seo') }} <span class="faro-badge warn">Pro</span></p>
                 <a href="{{ buyUrl }}" target="_blank" rel="noopener">{{ 'Upgrade'|t('faro-seo') }}</a>
             </div>
         {% endif %}

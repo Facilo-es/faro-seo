@@ -1,0 +1,5 @@
+{# What the broken-links number covers: `broken` is NotFound::summary(). #}
+{%- if not broken.on or broken.since is null %}{{ 'Broken links'|t('faro-seo') }}
+{%- elseif broken.fullWeek %}{{ 'Broken links this week'|t('faro-seo') }}
+{%- else %}{{ 'Broken links since {date}'|t('faro-seo', {date: broken.since|date('medium')}) }}
+{%- endif -%}

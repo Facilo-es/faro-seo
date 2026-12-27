@@ -31,7 +31,8 @@
         {{ forms.lightswitchField({label: 'Check redirects before Craft routes a page'|t('faro-seo'), name: 'settings[checkBeforeRouting]', on: settings.checkBeforeRouting,
             instructions: 'Off: redirects run only when a page would be missing, which is faster.'|t('faro-seo')}) }}
         {{ forms.lightswitchField({label: 'Add a redirect when a page’s address changes'|t('faro-seo') ~ (isPro ? '' : ' · Pro'), name: 'settings[uriChangeRedirects]', on: settings.uriChangeRedirects, disabled: not isPro}) }}
-        {{ forms.lightswitchField({label: 'Record broken links'|t('faro-seo') ~ (isPro ? '' : ' · Pro'), name: 'settings[log404s]', on: settings.log404s, disabled: not isPro}) }}
+        {{ forms.lightswitchField({label: 'Record broken links'|t('faro-seo'), name: 'settings[log404s]', on: settings.log404s,
+            instructions: 'Counts the addresses visitors open and your site doesn’t have. No IP addresses are stored. Off: nothing is counted or listed.'|t('faro-seo')}) }}
         {{ forms.textareaField({label: 'Extra bot patterns'|t('faro-seo'), name: 'settings[botPatterns]', value: settings.botPatterns|join("\n"), rows: 3, class: 'code',
             instructions: 'Addresses matching these go to the Bots tab. One per line, like /wp-admin.'|t('faro-seo')}) }}
     </section>

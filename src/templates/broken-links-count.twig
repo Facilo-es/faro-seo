@@ -1,0 +1,20 @@
+{# Lite: the number only. The addresses never reach this page. #}
+{% extends 'faro-seo/_layout' %}
+{% set selectedSubnavItem = 'broken-links' %}
+
+{% block content %}
+    <div class="faro-cards">
+        <div class="faro-card">
+            <small>{% include 'faro-seo/_broken-label' %}</small>
+            {% if broken.on %}
+                <b>{{ broken.count|number }}</b>
+                <p class="faro-muted">{{ 'Different addresses that visitors opened and your site doesn’t have. Bots aren’t counted.'|t('faro-seo') }}</p>
+            {% endif %}
+            {% if not broken.on or not broken.count %}
+                <p>{% include 'faro-seo/_broken-none' %}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    {% include 'faro-seo/_pro-pitch' %}
+{% endblock %}

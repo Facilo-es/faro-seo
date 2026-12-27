@@ -10,6 +10,7 @@ use craft\helpers\FileHelper;
 use craft\helpers\Json;
 use craft\helpers\StringHelper;
 use facilo\faro\Core\EtherMapping;
+use facilo\faro\Craft\controllers\OverviewController;
 use facilo\faro\Craft\fields\SeoField;
 use facilo\faro\migrations\Install;
 use facilo\faro\Plugin;
@@ -372,6 +373,7 @@ class Mover extends Component
         }
         Plugin::getInstance()->sitemap->clear();
         Plugin::getInstance()->meta->clear();
+        Craft::$app->getCache()->delete(OverviewController::PAGES_CACHE_KEY);
         $progress(1, Craft::t('faro-seo', 'Moving the sitemap'));
         return [
             'values' => $values,

@@ -1,5 +1,27 @@
 # Release Notes for Faro SEO
 
+## 1.1.0 - 2026-12-27
+
+> [!IMPORTANT]
+> Updating turns on the counting of broken links in the free Lite edition too. To switch it off, go to Faro SEO → Settings → Indexing and turn off "Record broken links", or set `'log404s' => false` in `config/faro-seo.php` before you update. If you had already switched it off, it stays off.
+
+### Added
+- Lite now shows how many broken addresses your visitors hit, on the Overview, the Broken links page and the dashboard widget. The list of addresses and the suggested fixes are still Pro.
+- When a site moves from Lite to Pro, the addresses already counted appear in the list, and Faro looks for a suggested fix for each.
+
+### Changed
+- The number counts different addresses, not visits, and leaves bots out. It's the same on all three screens, and it matches the Pro list for the same week.
+- Until Faro has counted for a full week, the screens say "since" and the date instead of "this week", and never "No broken links".
+- In Pro, the Broken links list shows this week's addresses first and older ones under "Earlier".
+- What is saved is the same as before in Pro: the address, the referrer without its query string, the hits, the dates and whether it looks like a bot. No IP address and no user agent. The limits stay at 10,000 rows and 13 months.
+- The move screens now say that templates keep working with small differences, and name Ether SEO 5.0.1.
+- Recording a broken link is faster.
+
+### Fixed
+- The Overview counts the pages with SEO again right after the move from Ether SEO. Before, it could show 0 for up to an hour.
+- On a phone, the text about moving from Ether SEO no longer squeezes into a narrow column.
+- The dashboard widget now has Faro's own style.
+
 ## 1.0.2 - 2026-12-26 [CRITICAL]
 
 ### Security

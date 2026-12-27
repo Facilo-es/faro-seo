@@ -38,7 +38,7 @@ abstract class BaseCpController extends Controller
     protected function requireProActive(): void
     {
         if (!$this->plugin()->proActive()) {
-            throw new \yii\web\ForbiddenHttpException(Craft::t('faro-seo', 'Broken links and redirect health need Faro SEO Pro. Your redirects keep working.'));
+            throw new \yii\web\ForbiddenHttpException(Craft::t('faro-seo', 'The broken links list and redirect health need Faro SEO Pro. Your redirects keep working.'));
         }
     }
 }

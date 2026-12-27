@@ -43,7 +43,7 @@ a.faro-card:hover .go { text-decoration: underline; }
 /* Pro notice */
 .faro-pro { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 18px 20px; margin-bottom: 18px; border-left: 4px solid var(--faro-amber); }
 .faro-pro p { margin: 2px 0 0; color: var(--gray-600); }
-.faro-pro .btn { margin-left: auto; }
+.faro-pro .btn { margin-top: 12px; }
 
 /* Lists with an inline fix box (broken links) */
 .faro-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--faro-line); padding: 0 18px; }
@@ -55,6 +55,7 @@ a.faro-card:hover .go { text-decoration: underline; }
 .faro-tabs .n { font-size: 11px; background: var(--gray-100); color: var(--gray-600); padding: 2px 6px; border-radius: 10px; margin-left: 5px; }
 .faro-head, .faro-row { display: grid; grid-template-columns: minmax(0, 1.25fr) 52px 96px minmax(0, .95fr) minmax(0, 2.4fr); gap: 14px; align-items: center; padding: 0 18px; }
 .faro-head { font-size: 12px; font-weight: 600; color: var(--gray-500); height: 38px; border-bottom: 1px solid var(--faro-line); }
+.faro-group { margin: 0; padding: 12px 18px 8px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--faro-line); }
 .faro-row { padding-top: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--faro-line); transition: opacity .25s; }
 .faro-row.gone { opacity: 0; }
 .faro-row .addr { font-family: var(--faro-mono); font-size: 12.5px; color: var(--faro-poor); word-break: break-all; }
@@ -152,10 +153,11 @@ a.faro-card:hover .go { text-decoration: underline; }
 }
 @media (max-width: 640px) {
   .faro-rail li { padding: 10px; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 13px; }
+  .faro-intro { flex-wrap: wrap; }
   .faro-intro img { display: none; }
   .faro-pro .btn, .faro-go .btn { width: 100%; margin-left: 0; }
   .faro-calm { flex-direction: column; }
-  .faro-row, .faro-head { padding-left: 12px; padding-right: 12px; }
+  .faro-row, .faro-head, .faro-group { padding-left: 12px; padding-right: 12px; }
   .faro-tabs { overflow-x: auto; padding: 0 8px; }
   .faro-scroll > table { min-width: 600px; }
 }

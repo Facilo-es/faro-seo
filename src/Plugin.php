@@ -6,6 +6,7 @@ use Craft;
 use craft\base\Element;
 use craft\base\Model;
 use craft\base\Plugin as BasePlugin;
+use craft\events\ConfigEvent;
 use craft\events\ElementEvent;
 use craft\events\ModelEvent;
 use craft\events\RegisterCacheOptionsEvent;
@@ -60,7 +61,7 @@ class Plugin extends BasePlugin
     public const EDITION_PRO = 'pro';
     public const PRO_URL = 'https://plugins.craftcms.com/faro-seo';
 
-    public string $schemaVersion = '1.0.0';
+    public string $schemaVersion = '1.1.0';
     public bool $hasCpSettings = true;
     public bool $hasCpSection = true;
 
@@ -185,6 +186,18 @@ class Plugin extends BasePlugin
             $this->notFound->prune();
         });
 
+        // "Record broken links" going on or off, here or in a deploy, starts or ends the count.
+        $switched = function(ConfigEvent $event) {
+            $was = (bool)($event->oldValue['log404s'] ?? true);
+            $is = (bool)($event->newValue['log404s'] ?? true);
+            if ($was !== $is) {
+                $this->notFound->switched($is);
+            }
+        };
+        Craft::$app->getProjectConfig()
+            ->onAdd('plugins.faro-seo.settings', $switched)
+            ->onUpdate('plugins.faro-seo.settings', $switched);
+
         $request = Craft::$app->getRequest();
         if ($request->getIsConsoleRequest()) {
             return;
@@ -219,7 +232,7 @@ class Plugin extends BasePlugin
                 $this->meta->registerHead();
                 $this->meta->sendHeaders();
             });
-            // F7: redirects only when Craft is about to show a 404; F11: then the log.
+            // F7: redirects only when Craft is about to show a 404; F11: then the count.
             Event::on(ErrorHandler::class, ErrorHandler::EVENT_BEFORE_HANDLE_EXCEPTION, function(\craft\events\ExceptionEvent $event) {
                 $e = $event->exception;
                 while ($e !== null && !$e instanceof NotFoundHttpException) {
@@ -277,7 +290,7 @@ class Plugin extends BasePlugin
         $item['subnav'] = [
             'overview' => ['label' => Craft::t('faro-seo', 'Overview'), 'url' => 'faro-seo'],
             'redirects' => ['label' => Craft::t('faro-seo', 'Redirects'), 'url' => 'faro-seo/redirects'],
-            'broken-links' => ['label' => Craft::t('faro-seo', 'Broken links') . $pro, 'url' => 'faro-seo/broken-links'],
+            'broken-links' => ['label' => Craft::t('faro-seo', 'Broken links'), 'url' => 'faro-seo/broken-links'],
             'health' => ['label' => Craft::t('faro-seo', 'Redirect health') . $pro, 'url' => 'faro-seo/health'],
             'sitemap' => ['label' => Craft::t('faro-seo', 'Sitemap'), 'url' => 'faro-seo/sitemap'],
         ];
